@@ -1,4 +1,4 @@
-export const tabs = ["监听对象", "日历日程", "案件中心", "设置"] as const;
+export const tabs = ["记录对象", "日历日程", "案件中心", "设置"] as const;
 export const modes = ["跟随系统", "浅色", "深色"] as const;
 export type Mode = (typeof modes)[number];
 

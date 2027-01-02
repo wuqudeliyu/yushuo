@@ -49,7 +49,7 @@ test("拒绝签名或格式错、重复项、断链和非法提醒", () => {
   ])
     assert.throws(() => parseSync(JSON.stringify({ ...s, ...x })));
 });
-test("日历更新不丢监听数据，导出剥离本机提醒与排序", () => {
+test("日历更新不丢记录数据，导出剥离本机提醒与排序", () => {
   const s = mergeSync(emptyWatch(), sampleSync());
   const next = replaceTask(s, {
     ...s.todos[0],

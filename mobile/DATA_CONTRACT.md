@@ -64,7 +64,7 @@
 - **`deadlines[]`**：`id` (string*), `caseId` (string*), `title` (string*), `date` (`YYYY-MM-DD`*), `done?` (boolean), `synced?` (string[]), `note?`
 - **`payments[]`**：`id` (string*), `caseId` (string*), `type` (`"receivable" | "received" | "refund" | "invoice"`*), `amount` (number > 0，单位元*), `date?` (`YYYY-MM-DD`), `dueDate?` (`YYYY-MM-DD`), `note?`
 - **`archiveDocs[]`**：`id` (string*), `caseId` (string*), `title` (string*), `pages` (int `1..1000000`*), `category?`, `note?`
-- **`customLprRates[]`**：`date` (`YYYY-MM-DD`，须晚于 `2025-05-20`*), `lpr1y` (number `0..100`*), `lpr5y` (number `0..100`*)
+- **`customLprRates[]`**：`date` (`YYYY-MM-DD`，须晚于 `2025-05-20`*), `lpr1y` (number `> 0` 且 `<= 100`，最多 4 位小数*), `lpr5y` (number `> 0` 且 `<= 100`，最多 4 位小数*)
 
 ---
 
