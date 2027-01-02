@@ -18,7 +18,7 @@
 | `ui/pages/chat.*`、`contacts.*`、`sns.*`、`fav.*`、`pay.*`、`daily.*`、`export.*`、`backup.*`、`cloud.*`、`mcp.*`、`logs.*`、`settings.*` | 上游只读查看、导出与配置页面 | 保留原有能力 |
 | `ui/pages/ai.*`、`ai_center.*` | 上游 AI 助手与总领 AI 入口 | 多选会话分析放宽至每会话 50,000 条、字数不限（配合 `cases_multi_chat.js`） |
 | `ui/pages/stats.*`、`annual_wrapped.*` | 上游统计与年度报告页 | 修复热力图按本地日历年过滤并同日累加；区分全站连续与单人连聊 |
-| `ui/pages/todos.*` | 上游待办与日程页 | 重构为「监听对象 / 日历视图 / 待办清单 / 已完成」四板块，新增分对象总结、折叠、拖拽排序、一键清空、日历右侧紧凑日程列、内存快照秒开与完成彩带/提示音 |
+| `ui/pages/todos.*` | 上游待办与日程页 | 重构为「记录对象 / 日历视图 / 待办清单 / 已完成」四板块，新增分对象总结、折叠、拖拽排序、一键清空、日历右侧紧凑日程列、内存快照秒开与完成彩带/提示音 |
 
 ---
 
@@ -96,4 +96,4 @@
 | Windows | `siwx-backend/vision_ocr_proxy.py` | 零依赖本机回环 CORS 代理（校验 Origin/公网 HTTPS/禁重定向/12 MB 限额/不记录密钥） |
 | Win & Mac | `cases_core.js`、`cases_store.js`、`cases_calendar.js`、`cases_celebrate.js`、`cases_doc_ai.js`、`cases_multi_chat.js`、`cases_pdf_merge.js` | 双端共用案件中心逻辑、纯 JS `.doc`（OLE2）提取、多选 50,000 条游标分页、完成彩带/提示音、离线 PDF 封装 |
 | macOS | `Yushuo-Source/web/native_caps.js`、`main.m` 扩展 | 带请求编号的保存回执、受限 PDF 二进制导出与 A4 打印（保留旧 2.7 二进制兼容降级） |
-| Windows（本机插件） | `%LOCALAPPDATA%\stories-in-wx\plugins\todos_hub.py`（不随包发布） | 监听巡检与真实未读计数修复（取消 `SessionTable.unread_count` 上限截断）、弹窗组件路径解析 |
+| Windows（本机插件） | `%LOCALAPPDATA%\stories-in-wx\plugins\todos_hub.py`（不随包发布） | 记录巡检与真实未读计数修复（取消 `SessionTable.unread_count` 上限截断）、弹窗组件路径解析 |
