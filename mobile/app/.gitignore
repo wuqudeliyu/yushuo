@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+.env*
+*.keystore
+*.p8
+*.key
+*.signed.json
+cases_store.json
+*.p12
+*.mobileprovision
+*.log
+.DS_Store
+coverage/
