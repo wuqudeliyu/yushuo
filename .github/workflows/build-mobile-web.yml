@@ -1,0 +1,51 @@
+name: Build Mobile Web Preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/app/**'
+      - '.github/workflows/build-mobile-web.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-web-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mobile/app
+    env:
+      CI: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: mobile/app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export static web preview
+        run: npx expo export --platform web --output-dir dist
+
+      - name: Upload web preview bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: yushuo-mobile-web-preview
+          if-no-files-found: error
+          retention-days: 14
+          path: mobile/app/dist
